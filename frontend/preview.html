@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailOS — Unified Commerce Platform</title>
+  <meta name="description" content="Experience seamless shopping across online and physical stores. Real-time inventory, consistent pricing, and personalized promotions everywhere." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-primary:   #6C47FF;
+      --brand-secondary: #FF6B6B;
+      --brand-accent:    #00D4AA;
+      --brand-gold:      #FFB627;
+      --bg-base:         #0A0A0F;
+      --bg-card:         #12121A;
+      --bg-elevated:     #1A1A28;
+      --bg-hover:        #22223A;
+      --border-subtle:   rgba(255,255,255,0.08);
+      --border-strong:   rgba(255,255,255,0.15);
+      --text-primary:    #F0F0FF;
+      --text-secondary:  rgba(240,240,255,0.65);
+      --text-muted:      rgba(240,240,255,0.35);
+      --gradient-hero:   linear-gradient(135deg,#0A0A0F 0%,#12103A 50%,#0A1A2A 100%);
+      --gradient-cta:    linear-gradient(90deg,#6C47FF,#FF6B6B);
+      --shadow-md:       0 8px 32px rgba(0,0,0,0.5);
+      --shadow-lg:       0 20px 60px rgba(0,0,0,0.6);
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-full: 9999px;
+      --transition-fast: 0.15s cubic-bezier(0.4,0,0.2,1);
+      --transition-normal: 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+    body{font-family:'Inter',sans-serif;background:var(--bg-base);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+    h1,h2,h3,h4{font-family:'Outfit',sans-serif;font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+    h1{font-size:clamp(2.5rem,6vw,5rem)} h2{font-size:clamp(1.8rem,4vw,3rem)} h3{font-size:1.3rem}
+    a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
+    .container{width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,2.5rem)}
+    .section{padding-block:clamp(4rem,8vw,7rem)}
+
+    /* NAVBAR */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 0;backdrop-filter:blur(20px) saturate(180%);background:rgba(10,10,15,0.85);border-bottom:1px solid var(--border-subtle)}
+    .navbar__inner{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+    .navbar__logo{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .navbar__nav{display:flex;align-items:center;gap:.25rem;list-style:none}
+    .navbar__nav a{padding:.5rem 1rem;border-radius:var(--radius-full);font-size:.9rem;font-weight:500;color:var(--text-secondary);transition:all var(--transition-fast)}
+    .navbar__nav a:hover{color:var(--text-primary);background:var(--bg-elevated)}
+    .navbar__actions{display:flex;align-items:center;gap:.75rem}
+
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.5rem;border-radius:var(--radius-full);font-size:.9rem;font-weight:600;border:none;cursor:pointer;white-space:nowrap;transition:all var(--transition-normal);font-family:'Inter',sans-serif}
+    .btn--primary{background:var(--gradient-cta);color:#fff;box-shadow:0 4px 20px rgba(108,71,255,.4)}
+    .btn--primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,71,255,.6)}
+    .btn--outline{background:transparent;color:var(--text-primary);border:1px solid var(--border-strong)}
+    .btn--outline:hover{background:var(--bg-elevated);border-color:var(--brand-primary)}
+    .btn--ghost{background:rgba(255,255,255,.05);color:var(--text-primary);border:1px solid var(--border-subtle)}
+    .btn--ghost:hover{background:rgba(255,255,255,.1)}
+    .btn--sm{padding:.45rem 1rem;font-size:.8rem}
+    .btn--lg{padding:.9rem 2rem;font-size:1rem}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+
+    /* HERO */
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--gradient-hero);padding-top:80px}
+    .hero__bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(108,71,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(108,71,255,.05) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+    .hero__bg-glow{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(108,71,255,.15) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+    .hero__orb1{position:absolute;top:20%;right:10%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,.12) 0%,transparent 70%);filter:blur(40px);pointer-events:none}
+    .hero__orb2{position:absolute;bottom:20%;right:25%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,107,.10) 0%,transparent 70%);filter:blur(35px);pointer-events:none}
+    .hero__content{position:relative;z-index:2;max-width:750px}
+    .hero__eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(108,71,255,.12);border:1px solid rgba(108,71,255,.3);border-radius:var(--radius-full);padding:.4rem 1rem;font-size:.8rem;font-weight:600;color:var(--brand-primary);margin-bottom:1.5rem}
+    .hero__title{margin-bottom:1.5rem}
+    .highlight{background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero__subtitle{font-size:clamp(1rem,1.5vw,1.2rem);color:var(--text-secondary);margin-bottom:2.5rem;max-width:55ch;line-height:1.7}
+    .hero__actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    .hero__stats{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border-subtle);flex-wrap:wrap}
+    .hero__stat-value{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero__stat-label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
+
+    /* FEATURE STRIP */
+    .feature-strip{border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);background:var(--bg-card);padding-block:1.25rem}
+    .feature-strip__inner{display:flex;gap:2.5rem;align-items:center;justify-content:center;flex-wrap:wrap}
+    .feature-strip__item{display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:500;color:var(--text-secondary);white-space:nowrap}
+
+    /* SECTION HEADERS */
+    .section__header{margin-bottom:3rem}
+    .section__eyebrow{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--brand-primary);margin-bottom:.75rem}
+    .section__title{color:var(--text-primary);margin-bottom:1rem}
+    .section__subtitle{font-size:1.1rem;color:var(--text-secondary);max-width:60ch}
+
+    /* FILTER BAR */
+    .filter-bar{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem}
+    .filter-tag{padding:.45rem 1rem;border-radius:var(--radius-full);font-size:.82rem;font-weight:600;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:all var(--transition-fast);font-family:'Inter',sans-serif}
+    .filter-tag:hover,.filter-tag--active{background:rgba(108,71,255,.15);border-color:var(--brand-primary);color:var(--brand-primary)}
+
+    /* PRODUCT GRID */
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+    @media(max-width:1024px){.product-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:768px){.product-grid{grid-template-columns:repeat(2,1fr)}.navbar__nav{display:none}}
+    @media(max-width:480px){.product-grid{grid-template-columns:1fr}}
+
+    /* PRODUCT CARD */
+    .product-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;transition:transform var(--transition-normal),box-shadow var(--transition-normal);cursor:pointer}
+    .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+    .product-card__image{position:relative;aspect-ratio:1;overflow:hidden;background:var(--bg-elevated)}
+    .product-card__image img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+    .product-card:hover .product-card__image img{transform:scale(1.06)}
+    .product-card__badge{position:absolute;top:.75rem;left:.75rem;padding:.25rem .6rem;border-radius:var(--radius-full);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+    .badge--in{background:rgba(0,212,170,.15);color:var(--brand-accent);border:1px solid rgba(0,212,170,.3)}
+    .badge--low{background:rgba(255,182,39,.15);color:var(--brand-gold);border:1px solid rgba(255,182,39,.3)}
+    .badge--out{background:rgba(255,107,107,.15);color:var(--brand-secondary);border:1px solid rgba(255,107,107,.3)}
+    .badge--sale{background:var(--gradient-cta);color:#fff;top:.75rem!important;right:.75rem!important;left:auto!important}
+    .product-card__body{padding:1.25rem}
+    .product-card__category{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--brand-primary);margin-bottom:.4rem}
+    .product-card__name{font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:.5rem;line-height:1.3}
+    .inv-indicator{display:flex;align-items:center;gap:.4rem;font-size:.75rem;margin-bottom:.75rem}
+    .inv-dot{width:7px;height:7px;border-radius:50%}
+    .inv-dot--in{background:var(--brand-accent);box-shadow:0 0 6px var(--brand-accent);animation:pulse 2s infinite}
+    .inv-dot--low{background:var(--brand-gold)}
+    .inv-dot--out{background:var(--brand-secondary)}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .price-row{display:flex;align-items:baseline;gap:.5rem;margin-bottom:1rem}
+    .price-current{font-size:1.3rem;font-weight:800;color:var(--text-primary)}
+    .price-original{font-size:.9rem;text-decoration:line-through;color:var(--text-muted)}
+    .price-disc{font-size:.8rem;font-weight:700;color:var(--brand-accent)}
+
+    /* SKELETON */
+    .skeleton{background:linear-gradient(90deg,var(--bg-elevated) 25%,var(--bg-hover) 50%,var(--bg-elevated) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:var(--radius-sm)}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    /* ANALYTICS SECTION */
+    .analytics-section{background:var(--bg-card);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
+    .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:3rem}
+    @media(max-width:900px){.metrics-grid{grid-template-columns:repeat(2,1fr)}}
+    .metric-tile{background:var(--bg-base);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color var(--transition-normal)}
+    .metric-tile:hover{border-color:rgba(108,71,255,.3)}
+    .metric-icon{width:44px;height:44px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.5rem}
+    .icon--purple{background:rgba(108,71,255,.15)} .icon--teal{background:rgba(0,212,170,.12)} .icon--red{background:rgba(255,107,107,.12)} .icon--gold{background:rgba(255,182,39,.12)}
+    .metric-value{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:var(--text-primary)}
+    .metric-label{font-size:.85rem;color:var(--text-muted)}
+    .metric-change{font-size:.8rem;font-weight:600;margin-top:auto}
+    .change--up{color:var(--brand-accent)} .change--down{color:var(--brand-secondary)}
+    .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    @media(max-width:768px){.bottom-grid{grid-template-columns:1fr}}
+    .card{background:var(--bg-base);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:2rem}
+    .progress-bar{width:100%;height:6px;background:var(--bg-hover);border-radius:var(--radius-full);overflow:hidden;margin-top:.5rem}
+    .progress-fill{height:100%;border-radius:var(--radius-full);transition:width .8s cubic-bezier(.4,0,.2,1)}
+
+    /* CART SIDEBAR */
+    .overlay{display:none;position:fixed;inset:0;z-index:199;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+    .overlay--show{display:block}
+    .cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:420px;background:var(--bg-card);border-left:1px solid var(--border-subtle);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+    .cart-sidebar--open{transform:translateX(0)}
+    .cart-header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem;border-bottom:1px solid var(--border-subtle)}
+    .cart-body{flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+    .cart-footer{padding:1.5rem;border-top:1px solid var(--border-subtle)}
+    .cart-item{display:grid;grid-template-columns:72px 1fr auto;gap:1rem;align-items:center;background:var(--bg-elevated);border-radius:var(--radius-md);padding:.75rem}
+    .cart-item-img{width:72px;height:72px;border-radius:var(--radius-sm);object-fit:cover;background:var(--bg-hover)}
+    .qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-subtle);background:var(--bg-hover);color:var(--text-primary);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif}
+
+    /* TOASTS */
+    .toast-container{position:fixed;bottom:2rem;right:2rem;z-index:500;display:flex;flex-direction:column;gap:.75rem}
+    .toast{background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:1rem 1.25rem;min-width:280px;max-width:380px;display:flex;gap:.75rem;align-items:flex-start;box-shadow:var(--shadow-lg);animation:toast-in .3s cubic-bezier(.4,0,.2,1)}
+    @keyframes toast-in{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+    /* FOOTER */
+    .footer{background:var(--bg-card);border-top:1px solid var(--border-subtle);padding:4rem 0 2rem}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+    @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+    .footer-logo{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .footer-desc{font-size:.9rem;color:var(--text-muted);margin-top:.75rem;line-height:1.6}
+    .footer-col-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;color:var(--text-secondary)}
+    .footer-links{display:flex;flex-direction:column;gap:.6rem;list-style:none}
+    .footer-links a{font-size:.9rem;color:var(--text-muted);transition:color var(--transition-fast)}
+    .footer-links a:hover{color:var(--text-primary)}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--border-subtle);font-size:.82rem;color:var(--text-muted);flex-wrap:wrap;gap:1rem}
+    .tech-badge{padding:.25rem .65rem;background:rgba(108,71,255,.1);border:1px solid rgba(108,71,255,.2);border-radius:999px;font-size:.7rem;font-weight:600;color:var(--brand-primary)}
+  </style>
+</head>
+<body>
+
+<!-- ======================================================= NAVBAR -->
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <a href="#" class="navbar__logo">RetailOS</a>
+    <ul class="navbar__nav">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#analytics">Analytics</a></li>
+      <li><a href="#stores">Stores</a></li>
+      <li><a href="#promotions">Promotions</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <button id="search-btn" class="btn btn--ghost btn--sm">🔍 Search</button>
+      <button id="cart-btn" class="btn btn--primary btn--sm" onclick="toggleCart()">
+        🛒 Cart <span id="cart-count-badge" style="display:none;background:rgba(255,255,255,.2);border-radius:999px;padding:.1rem .4rem;font-size:.75rem">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================================================= HERO -->
+<section class="hero">
+  <div class="hero__bg-grid"></div>
+  <div class="hero__bg-glow"></div>
+  <div class="hero__orb1"></div>
+  <div class="hero__orb2"></div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__eyebrow">🛍️ Unified Retail Experience Platform</div>
+      <h1 class="hero__title">One Platform.<br><span class="highlight">Every Channel.</span><br>Zero Silos.</h1>
+      <p class="hero__subtitle">Powered by GKE, Apigee &amp; Cloud Spanner — delivering real-time inventory, consistent pricing, and personalized promotions across 500+ stores and e-commerce globally.</p>
+      <div class="hero__actions">
+        <a href="#products" id="hero-shop-btn" class="btn btn--primary btn--lg">Shop Now →</a>
+        <a href="#analytics" id="hero-analytics-btn" class="btn btn--outline btn--lg">View Analytics</a>
+      </div>
+      <div class="hero__stats">
+        <div><div class="hero__stat-value">500+</div><div class="hero__stat-label">Physical Stores</div></div>
+        <div><div class="hero__stat-value">2.4M</div><div class="hero__stat-label">Products</div></div>
+        <div><div class="hero__stat-value">99.99%</div><div class="hero__stat-label">Uptime SLA</div></div>
+        <div><div class="hero__stat-value">&lt;50ms</div><div class="hero__stat-label">API Latency</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= FEATURE STRIP -->
+<div class="feature-strip">
+  <div class="container feature-strip__inner">
+    <div class="feature-strip__item">⚡ Real-Time Inventory via Apigee</div>
+    <div class="feature-strip__item">🌐 Cloud CDN — Global Edge Caching</div>
+    <div class="feature-strip__item">📦 Same-Day In-Store Pickup</div>
+    <div class="feature-strip__item">💰 Unified Pricing Across Channels</div>
+    <div class="feature-strip__item">🔒 Enterprise-Grade Security</div>
+    <div class="feature-strip__item">🎯 AI-Powered Demand Forecasting</div>
+    <div class="feature-strip__item">🚚 Free Shipping over $50</div>
+  </div>
+</div>
+
+<!-- ======================================================= PRODUCTS -->
+<section id="products" class="section">
+  <div class="container">
+    <div class="section__header">
+      <div class="section__eyebrow">✦ Live Catalog</div>
+      <h2 class="section__title">Trending Products</h2>
+      <p class="section__subtitle">Inventory synced in real-time across 500+ stores via Cloud Spanner &amp; Apigee.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-tag filter-tag--active" onclick="filterProducts('All',this)">All</button>
+      <button class="filter-tag" onclick="filterProducts('Footwear',this)">Footwear</button>
+      <button class="filter-tag" onclick="filterProducts('Outerwear',this)">Outerwear</button>
+      <button class="filter-tag" onclick="filterProducts('Bags',this)">Bags</button>
+      <button class="filter-tag" onclick="filterProducts('Accessories',this)">Accessories</button>
+      <button class="filter-tag" onclick="filterProducts('Tops',this)">Tops</button>
+      <button class="filter-tag" onclick="filterProducts('Bottoms',this)">Bottoms</button>
+    </div>
+
+    <!-- Skeleton loading -->
+    <div id="skeleton-grid" class="product-grid">
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:1rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1.2rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:1rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1.2rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:1rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1.2rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:1rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1.2rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+    </div>
+
+    <!-- Actual product grid (hidden until loaded) -->
+    <div id="product-grid" class="product-grid" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ======================================================= ANALYTICS -->
+<section id="analytics" class="section analytics-section">
+  <div class="container">
+    <div class="section__header">
+      <div class="section__eyebrow">📊 BigQuery Analytics</div>
+      <h2 class="section__title">Supply Chain Dashboard</h2>
+      <p class="section__subtitle">Real-time insights from streaming sales data into BigQuery. Updated every 30 seconds.</p>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-tile"><div class="metric-icon icon--purple">💰</div><div class="metric-value">$1.28M</div><div class="metric-label">Gross Revenue Today</div><div class="metric-change change--up">▲ +12.4% vs yesterday</div></div>
+      <div class="metric-tile"><div class="metric-icon icon--teal">🛒</div><div class="metric-value">8,342</div><div class="metric-label">Orders (Last 24h)</div><div class="metric-change change--up">▲ +8.1% vs yesterday</div></div>
+      <div class="metric-tile"><div class="metric-icon icon--gold">📦</div><div class="metric-value">127</div><div class="metric-label">Low Stock SKUs</div><div class="metric-change change--up">▲ Needs Attention</div></div>
+      <div class="metric-tile"><div class="metric-icon icon--purple">🔄</div><div class="metric-value">4.8x</div><div class="metric-label">Avg Inventory Turnover</div><div class="metric-change change--up">▲ +0.6x vs last month</div></div>
+      <div class="metric-tile"><div class="metric-icon icon--teal">🌐</div><div class="metric-value">58.3%</div><div class="metric-label">Online Revenue Share</div><div class="metric-change change--up">▲ +2.1% vs last week</div></div>
+      <div class="metric-tile"><div class="metric-icon icon--red">🏪</div><div class="metric-value">41.7%</div><div class="metric-label">In-Store Revenue Share</div><div class="metric-change change--down">▼ -2.1% vs last week</div></div>
+      <div class="metric-tile"><div class="metric-icon icon--gold">🎯</div><div class="metric-value">14,220</div><div class="metric-label">Promotion Redemptions</div><div class="metric-change change--up">▲ +31% vs yesterday</div></div>
+      <div class="metric-tile"><div class="metric-icon icon--purple">⚡</div><div class="metric-value">42K/s</div><div class="metric-label">API Throughput (Apigee)</div><div class="metric-change change--up">▲ +5.8% vs avg</div></div>
+    </div>
+
+    <div class="bottom-grid">
+      <!-- Channel Breakdown -->
+      <div class="card">
+        <h3 style="margin-bottom:1.5rem;font-size:1.1rem">Revenue by Channel</h3>
+        <div style="display:flex;flex-direction:column;gap:1.25rem">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span style="font-size:.9rem;color:var(--text-secondary)">Online (Direct)</span><div style="display:flex;gap:1rem"><span style="font-size:.85rem;font-weight:700;color:var(--brand-primary)">48%</span><span style="font-size:.85rem;color:var(--text-muted)">$618,537</span></div></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0;background:var(--brand-primary)" data-width="48"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span style="font-size:.9rem;color:var(--text-secondary)">Curbside Pickup</span><div style="display:flex;gap:1rem"><span style="font-size:.85rem;font-weight:700;color:var(--brand-accent)">18%</span><span style="font-size:.85rem;color:var(--text-muted)">$231,231</span></div></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0;background:var(--brand-accent)" data-width="18"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span style="font-size:.9rem;color:var(--text-secondary)">In-Store POS</span><div style="display:flex;gap:1rem"><span style="font-size:.85rem;font-weight:700;color:var(--brand-gold)">34%</span><span style="font-size:.85rem;color:var(--text-muted)">$434,852</span></div></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0;background:var(--brand-gold)" data-width="34"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Products -->
+      <div class="card">
+        <h3 style="margin-bottom:1.5rem;font-size:1.1rem">Top Products by Revenue</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <thead><tr style="border-bottom:1px solid var(--border-subtle)">
+            <th style="text-align:left;padding:.5rem .75rem;font-size:.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase">Product</th>
+            <th style="text-align:left;padding:.5rem .75rem;font-size:.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase">Units</th>
+            <th style="text-align:left;padding:.5rem .75rem;font-size:.75rem;color:var(--text-muted);font-weight:600;text-transform:uppercase">Revenue</th>
+            <th></th>
+          </tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border-subtle)"><td style="padding:.75rem;font-size:.85rem">#1 AeroMax Pro Sneakers</td><td style="padding:.75rem;font-size:.85rem;color:var(--text-secondary)">1,243</td><td style="padding:.75rem;font-size:.85rem;font-weight:700;color:var(--brand-accent)">$185,416</td><td style="color:var(--brand-accent)">↑</td></tr>
+            <tr style="border-bottom:1px solid var(--border-subtle)"><td style="padding:.75rem;font-size:.85rem">#2 Chronos Elite Watch</td><td style="padding:.75rem;font-size:.85rem;color:var(--text-secondary)">892</td><td style="padding:.75rem;font-size:.85rem;font-weight:700;color:var(--brand-accent)">$445,108</td><td style="color:var(--brand-accent)">↑</td></tr>
+            <tr style="border-bottom:1px solid var(--border-subtle)"><td style="padding:.75rem;font-size:.85rem">#3 Urban Shield Jacket</td><td style="padding:.75rem;font-size:.85rem;color:var(--text-secondary)">741</td><td style="padding:.75rem;font-size:.85rem;font-weight:700;color:var(--brand-accent)">$243,889</td><td style="color:var(--brand-accent)">↑</td></tr>
+            <tr style="border-bottom:1px solid var(--border-subtle)"><td style="padding:.75rem;font-size:.85rem">#4 Velocity Sunglasses</td><td style="padding:.75rem;font-size:.85rem;color:var(--text-secondary)">689</td><td style="padding:.75rem;font-size:.85rem;font-weight:700;color:var(--brand-accent)">$88,931</td><td style="color:var(--brand-secondary)">↓</td></tr>
+            <tr><td style="padding:.75rem;font-size:.85rem">#5 Geometric Graphic Tee</td><td style="padding:.75rem;font-size:.85rem;color:var(--text-secondary)">3,102</td><td style="padding:.75rem;font-size:.85rem;font-weight:700;color:var(--brand-accent)">$120,978</td><td style="color:var(--brand-accent)">↑</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Architecture callout -->
+    <div style="margin-top:2.5rem;padding:1.5rem;background:rgba(108,71,255,.06);border:1px solid rgba(108,71,255,.2);border-radius:var(--radius-lg);display:flex;gap:1rem;align-items:flex-start">
+      <span style="font-size:1.5rem;flex-shrink:0">🏗️</span>
+      <div>
+        <div style="font-weight:700;margin-bottom:.35rem;font-size:.95rem">Data Pipeline Architecture</div>
+        <div style="color:var(--text-muted);font-size:.85rem;line-height:1.7">
+          Sales events → <strong style="color:var(--brand-primary)">Cloud Pub/Sub</strong> → <strong style="color:var(--brand-accent)">Dataflow</strong> (streaming ETL) → <strong style="color:var(--brand-gold)">BigQuery</strong> (partitioned by date, clustered by store/product) → Dashboard refresh every 30s via BigQuery Storage Read API.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">RetailOS</div>
+        <p class="footer-desc">The unified commerce platform that bridges physical retail and e-commerce. Powered by Google Cloud — GKE, Apigee, Cloud Spanner &amp; BigQuery.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem">
+          <span class="tech-badge">GKE</span><span class="tech-badge">Apigee</span><span class="tech-badge">Spanner</span><span class="tech-badge">BigQuery</span><span class="tech-badge">Cloud CDN</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">New Arrivals</a></li><li><a href="#">Men</a></li><li><a href="#">Women</a></li><li><a href="#">Accessories</a></li><li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Track Order</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RetailOS. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Settings</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================================================= CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h2 style="font-size:1.1rem;font-weight:700">🛒 Your Cart <span id="cart-title-count" style="color:var(--text-muted);font-weight:400;font-size:.9rem"></span></h2>
+    <button id="close-cart-btn" onclick="toggleCart()" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:.4rem .75rem;color:var(--text-primary);cursor:pointer;font-size:1rem">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div style="background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);border-radius:var(--radius-md);padding:.75rem;font-size:.8rem;color:var(--brand-accent);margin-bottom:1rem;display:flex;gap:.5rem">
+      <span>⚡</span><span>Inventory reserved via Apigee + Cloud Spanner for 10 minutes</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem;color:var(--text-secondary)"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:1.25rem;font-size:.9rem;color:var(--text-muted)"><span>Shipping</span><span id="cart-shipping" style="color:var(--brand-accent)">FREE</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:1.5rem;font-weight:800;font-size:1.1rem"><span>Total</span><span id="cart-total">$0.00</span></div>
+    <button id="checkout-btn" class="btn btn--primary btn--lg" style="width:100%;justify-content:center" onclick="checkout()">Checkout Securely →</button>
+  </div>
+</aside>
+
+<!-- ======================================================= TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// --------------------------------------------------------
+// Product Data
+// --------------------------------------------------------
+const PRODUCTS = [
+  { id:'p001', sku:'SNK-AIR-001', name:'AeroMax Pro Sneakers',  category:'Footwear',    brand:'AeroStep', base:189.99, sale:149.99, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80', stock:'in',  count:42  },
+  { id:'p002', sku:'JKT-PREM-002',name:'Urban Shield Jacket',   category:'Outerwear',   brand:'NordWear', base:329.00, sale:null,   img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80', stock:'in',  count:18  },
+  { id:'p003', sku:'BAG-LUX-003', name:'Voyager Canvas Tote',   category:'Bags',        brand:'Monta',    base:89.00,  sale:69.00,  img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80', stock:'low', count:5   },
+  { id:'p004', sku:'WATCH-001',   name:'Chronos Elite Watch',   category:'Accessories', brand:'Helix',    base:499.00, sale:null,   img:'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80', stock:'in',  count:30  },
+  { id:'p005', sku:'SUNGL-001',   name:'Velocity Sunglasses',   category:'Accessories', brand:'VisionX',  base:179.00, sale:129.00, img:'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80', stock:'in',  count:60  },
+  { id:'p006', sku:'DENIM-001',   name:'Core Fit Denim',        category:'Bottoms',     brand:'Rawl',     base:129.00, sale:null,   img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80', stock:'out', count:0   },
+  { id:'p007', sku:'TEE-GFX-001', name:'Geometric Graphic Tee', category:'Tops',        brand:'Rawl',     base:59.00,  sale:39.00,  img:'https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80', stock:'in',  count:120 },
+  { id:'p008', sku:'BOOT-001',    name:'Terrain Combat Boots',  category:'Footwear',    brand:'AeroStep', base:259.00, sale:null,   img:'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80', stock:'low', count:3   },
+];
+
+let cart = [];
+let currentFilter = 'All';
+
+const STOCK_BADGE = { in: ['badge--in','In Stock'], low: ['badge--low','Low Stock'], out: ['badge--out','Out of Stock'] };
+const INV_DOT    = { in: 'inv-dot--in', low: 'inv-dot--low', out: 'inv-dot--out' };
+const INV_TEXT   = { in: p => `${p.count} in stock across channels`, low: p => `Only ${p.count} left`, out: () => 'Currently unavailable' };
+
+// --------------------------------------------------------
+// Render Products
+// --------------------------------------------------------
+function renderProducts(products) {
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = products.map(p => {
+    const price  = p.sale ?? p.base;
+    const disc   = p.sale ? Math.round((1 - p.sale / p.base) * 100) : 0;
+    const [bc, bl] = STOCK_BADGE[p.stock];
+    return `
+    <article class="product-card" aria-label="${p.name}">
+      <div class="product-card__image">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        <span class="product-card__badge ${bc}">${bl}</span>
+        ${disc ? `<span class="product-card__badge badge--sale">-${disc}%</span>` : ''}
+      </div>
+      <div class="product-card__body">
+        <div class="product-card__category">${p.category} · ${p.brand}</div>
+        <h3 class="product-card__name">${p.name}</h3>
+        <div class="inv-indicator">
+          <div class="inv-dot ${INV_DOT[p.stock]}"></div>
+          <span style="color:var(--text-muted);font-size:.75rem">${INV_TEXT[p.stock](p)}</span>
+        </div>
+        <div class="price-row">
+          <span class="price-current">$${price.toFixed(2)}</span>
+          ${p.sale ? `<span class="price-original">$${p.base.toFixed(2)}</span>` : ''}
+          ${disc  ? `<span class="price-disc">Save ${disc}%</span>` : ''}
+        </div>
+        <button id="add-to-cart-${p.id}" class="btn btn--primary" style="width:100%;justify-content:center" ${p.stock==='out'?'disabled':''} onclick="addToCart('${p.id}')">
+          ${p.stock==='out' ? 'Out of Stock' : '+ Add to Cart'}
+        </button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('filter-tag--active'));
+  btn.classList.add('filter-tag--active');
+  const filtered = cat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
+  renderProducts(filtered);
+}
+
+// Simulate API load
+setTimeout(() => {
+  document.getElementById('skeleton-grid').style.display = 'none';
+  document.getElementById('product-grid').style.display = 'grid';
+  renderProducts(PRODUCTS);
+  // Animate progress bars
+  document.querySelectorAll('.progress-fill').forEach(el => {
+    el.style.width = el.dataset.width + '%';
+  });
+}, 900);
+
+// --------------------------------------------------------
+// Cart Logic
+// --------------------------------------------------------
+function addToCart(productId) {
+  const p = PRODUCTS.find(x => x.id === productId);
+  const existing = cart.find(x => x.id === productId);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...p, qty: 1 }); }
+  updateCartUI();
+  showCart();
+  toast(`${p.name} added to cart`, 'success');
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(x => x.id !== productId);
+  updateCartUI();
+}
+
+function updateQty(productId, delta) {
+  const item = cart.find(x => x.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) return removeFromCart(productId);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const totalQty   = cart.reduce((s, i) => s + i.qty, 0);
+  const subtotal   = cart.reduce((s, i) => s + (i.sale ?? i.base) * i.qty, 0);
+  const shipping   = subtotal >= 50 ? 0 : 5.99;
+  const total      = subtotal + shipping;
+
+  // Badge
+  const badge = document.getElementById('cart-count-badge');
+  if (totalQty > 0) { badge.style.display = 'inline-block'; badge.textContent = totalQty; }
+  else { badge.style.display = 'none'; }
+
+  document.getElementById('cart-title-count').textContent = totalQty > 0 ? `(${totalQty} items)` : '';
+
+  // Body
+  const body = document.getElementById('cart-body');
+  if (cart.length === 0) {
+    body.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--text-muted)"><div style="font-size:3rem;margin-bottom:1rem">🛍️</div><div style="font-weight:600;margin-bottom:.5rem">Your cart is empty</div><div style="font-size:.85rem">Add some products to get started!</div></div>`;
+    document.getElementById('cart-footer').style.display = 'none';
+  } else {
+    body.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${i.img}" alt="${i.name}" loading="lazy" />
+      <div>
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.3rem;line-height:1.3">${i.name}</div>
+        <div style="font-size:.75rem;color:var(--text-muted);margin-bottom:.5rem">${i.brand}</div>
+        <div style="font-size:.95rem;font-weight:800;color:var(--brand-accent)">$${((i.sale ?? i.base) * i.qty).toFixed(2)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5rem">
+        <div style="display:flex;align-items:center;gap:.4rem">
+          <button class="qty-btn" id="qty-dec-${i.id}" onclick="updateQty('${i.id}',-1)" aria-label="Decrease">−</button>
+          <span style="font-size:.9rem;font-weight:700;min-width:1.5rem;text-align:center">${i.qty}</span>
+          <button class="qty-btn" id="qty-inc-${i.id}" onclick="updateQty('${i.id}',1)" aria-label="Increase">+</button>
+        </div>
+        <button id="remove-${i.id}" onclick="removeFromCart('${i.id}')" style="font-size:.75rem;color:var(--brand-secondary);background:none;border:none;cursor:pointer">Remove</button>
+      </div>
+    </div>`).join('');
+
+    document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('cart-shipping').textContent  = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+    document.getElementById('cart-total').textContent     = `$${total.toFixed(2)}`;
+    document.getElementById('cart-footer').style.display  = 'block';
+  }
+}
+
+function showCart() {
+  document.getElementById('cart-sidebar').classList.add('cart-sidebar--open');
+  document.getElementById('overlay').classList.add('overlay--show');
+}
+
+function toggleCart() {
+  document.getElementById('cart-sidebar').classList.toggle('cart-sidebar--open');
+  document.getElementById('overlay').classList.toggle('overlay--show');
+}
+
+function checkout() {
+  cart = [];
+  updateCartUI();
+  toggleCart();
+  toast('Order placed! Confirming with inventory...', 'success');
+}
+
+// --------------------------------------------------------
+// Toast Notifications
+// --------------------------------------------------------
+const TOAST_ICONS = { success:'✅', error:'❌', info:'ℹ️', warning:'⚠️' };
+const TOAST_COLORS = { success:'rgba(0,212,170,.15)', error:'rgba(255,107,107,.15)', info:'rgba(108,71,255,.15)', warning:'rgba(255,182,39,.15)' };
+
+function toast(message, type='info') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = TOAST_COLORS[type] || TOAST_COLORS.info;
+  el.setAttribute('role','alert');
+  el.innerHTML = `<span style="font-size:1.2rem;flex-shrink:0">${TOAST_ICONS[type]}</span><span style="font-size:.9rem;color:var(--text-primary);line-height:1.4">${message}</span>`;
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+</script>
+</body>
+</html>

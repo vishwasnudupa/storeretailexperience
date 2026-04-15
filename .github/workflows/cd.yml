@@ -1,0 +1,86 @@
+name: CD — Deploy to GKE
+
+on:
+  workflow_run:
+    workflows: ["CI — Build, Test & Push"]
+    types: [completed]
+    branches: [main]
+
+env:
+  GCP_REGION: us-central1
+  GKE_CLUSTER: retail-platform-prod
+  NAMESPACE: retail
+
+jobs:
+  deploy:
+    name: Deploy to GKE (Helm)
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+
+      - name: Get GKE Credentials
+        uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: ${{ env.GKE_CLUSTER }}
+          location: ${{ env.GCP_REGION }}
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: "3.14.3"
+
+      - name: Deploy via Helm
+        run: |
+          helm upgrade --install retail-platform ./helm \
+            --namespace ${{ env.NAMESPACE }} \
+            --create-namespace \
+            --set global.imageTag=${{ github.sha }} \
+            --set global.projectId=${{ secrets.GCP_PROJECT_ID }} \
+            --set global.region=${{ env.GCP_REGION }} \
+            --set inventoryService.image.tag=${{ github.sha }} \
+            --set catalogService.image.tag=${{ github.sha }} \
+            --set orderService.image.tag=${{ github.sha }} \
+            --wait \
+            --timeout 10m0s
+
+      - name: Verify Rollout
+        run: |
+          kubectl rollout status deployment/inventory-service -n ${{ env.NAMESPACE }}
+          kubectl rollout status deployment/catalog-service   -n ${{ env.NAMESPACE }}
+          kubectl rollout status deployment/order-service     -n ${{ env.NAMESPACE }}
+
+  # ---------------------------------------------------------------
+  # Terraform Apply (infra changes after plan is merged)
+  # ---------------------------------------------------------------
+  terraform-apply:
+    name: Terraform Apply
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: infrastructure/environments/prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.7.5"
+      - run: terraform init
+      - run: terraform apply -auto-approve -var="project_id=${{ secrets.GCP_PROJECT_ID }}"

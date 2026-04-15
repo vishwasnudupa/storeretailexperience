@@ -1,0 +1,136 @@
+version: "3.9"
+
+# =============================================================
+# Local Development Environment — docker-compose.yml
+# Simulates the full GCP stack locally using emulators
+# =============================================================
+
+services:
+  # -------------------------------------------------------
+  # Spanner Emulator
+  # -------------------------------------------------------
+  spanner-emulator:
+    image: gcr.io/cloud-spanner-emulator/emulator:latest
+    platform: linux/amd64
+    ports:
+      - "9010:9010"   # gRPC
+      - "9020:9020"   # HTTP
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9020"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -------------------------------------------------------
+  # Pub/Sub Emulator
+  # -------------------------------------------------------
+  pubsub-emulator:
+    image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
+    command: gcloud beta emulators pubsub start --host-port=0.0.0.0:8085
+    ports:
+      - "8085:8085"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8085"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -------------------------------------------------------
+  # Redis (Memorystore local equivalent)
+  # -------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --save 20 1 --loglevel warning
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # -------------------------------------------------------
+  # Inventory Service (Go)
+  # -------------------------------------------------------
+  inventory-service:
+    build: ./microservices/inventory-service
+    ports:
+      - "8081:8081"
+    environment:
+      - ENV=development
+      - PORT=8081
+      - GCP_PROJECT_ID=local-project
+      - SPANNER_INSTANCE_ID=local-instance
+      - SPANNER_DATABASE_ID=retail-db
+      - SPANNER_EMULATOR_HOST=spanner-emulator:9010
+    depends_on:
+      spanner-emulator:
+        condition: service_healthy
+    restart: on-failure
+
+  # -------------------------------------------------------
+  # Catalog Service (Node.js)
+  # -------------------------------------------------------
+  catalog-service:
+    build: ./microservices/catalog-service
+    ports:
+      - "8082:8082"
+    environment:
+      - ENV=development
+      - PORT=8082
+      - GCP_PROJECT_ID=local-project
+      - SPANNER_INSTANCE_ID=local-instance
+      - SPANNER_DATABASE_ID=retail-db
+      - SPANNER_EMULATOR_HOST=spanner-emulator:9010
+      - REDIS_HOST=redis
+      - LOG_LEVEL=debug
+    depends_on:
+      spanner-emulator:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: on-failure
+
+  # -------------------------------------------------------
+  # Order Service (Go)
+  # -------------------------------------------------------
+  order-service:
+    build: ./microservices/order-service
+    ports:
+      - "8083:8083"
+    environment:
+      - ENV=development
+      - PORT=8083
+      - GCP_PROJECT_ID=local-project
+      - SPANNER_INSTANCE_ID=local-instance
+      - SPANNER_DATABASE_ID=retail-db
+      - SPANNER_EMULATOR_HOST=spanner-emulator:9010
+      - PUBSUB_EMULATOR_HOST=pubsub-emulator:8085
+      - PUBSUB_ORDER_CREATED_TOPIC=order-created-development
+    depends_on:
+      spanner-emulator:
+        condition: service_healthy
+      pubsub-emulator:
+        condition: service_healthy
+    restart: on-failure
+
+  # -------------------------------------------------------
+  # Frontend (Next.js)
+  # -------------------------------------------------------
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_INVENTORY_API_URL=http://localhost:8081
+      - NEXT_PUBLIC_CATALOG_API_URL=http://localhost:8082
+      - NEXT_PUBLIC_ORDER_API_URL=http://localhost:8083
+    depends_on:
+      - inventory-service
+      - catalog-service
+      - order-service
+
+volumes:
+  redis-data:

@@ -1,0 +1,68 @@
+global:
+  imageTag: latest
+  projectId: "your-gcp-project-id"
+  region: us-central1
+  registry: us-central1-docker.pkg.dev
+
+inventoryService:
+  replicaCount: 2
+  image:
+    repository: "{{ .Values.global.registry }}/{{ .Values.global.projectId }}/retail-platform-prod/inventory-service"
+    tag: "{{ .Values.global.imageTag }}"
+    pullPolicy: IfNotPresent
+  service:
+    port: 8081
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 50
+    targetCPUUtilizationPercentage: 70
+
+catalogService:
+  replicaCount: 2
+  image:
+    repository: "{{ .Values.global.registry }}/{{ .Values.global.projectId }}/retail-platform-prod/catalog-service"
+    tag: "{{ .Values.global.imageTag }}"
+    pullPolicy: IfNotPresent
+  service:
+    port: 8082
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 30
+    targetCPUUtilizationPercentage: 70
+
+orderService:
+  replicaCount: 2
+  image:
+    repository: "{{ .Values.global.registry }}/{{ .Values.global.projectId }}/retail-platform-prod/order-service"
+    tag: "{{ .Values.global.imageTag }}"
+    pullPolicy: IfNotPresent
+  service:
+    port: 8083
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 30
+    targetCPUUtilizationPercentage: 70
