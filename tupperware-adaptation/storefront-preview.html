@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tupperware India — Dry Storage Containers | Powered by RetailOS</title>
+  <meta name="description" content="Organize your kitchen with Tupperware India dry storage containers — airtight, high-grade, BPA-free plastic designed to keep food fresh for longer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Tupperware brand colours */
+      --brand-red:      #D62B2B;
+      --brand-red-dark: #A81F1F;
+      --brand-red-light:#F5E6E6;
+      --brand-cream:    #FFF8F0;
+      --brand-warm:     #F5EFE6;
+      --brand-teal:     #00897B;
+      --brand-teal-lt:  #E0F2F1;
+      --brand-amber:    #F57C00;
+      --brand-amber-lt: #FFF3E0;
+      --brand-green:    #2E7D32;
+      --brand-green-lt: #E8F5E9;
+
+      /* Neutrals */
+      --bg:           #FFFDF9;
+      --bg-card:      #FFFFFF;
+      --bg-warm:      #FFF8F0;
+      --bg-hover:     #FEF3EE;
+      --border:       #EDE0D5;
+      --border-red:   rgba(214,43,43,0.2);
+      --text-primary: #1A1108;
+      --text-secondary:#5A4A3A;
+      --text-muted:   #9E8E7E;
+
+      /* Shadows */
+      --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md:  0 6px 24px rgba(0,0,0,0.10);
+      --shadow-lg:  0 16px 48px rgba(0,0,0,0.12);
+      --shadow-red: 0 6px 24px rgba(214,43,43,0.18);
+
+      /* Radii & transitions */
+      --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-full: 9999px;
+      --t: 0.2s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+    h1,h2,h3,h4 { font-family: 'Nunito', sans-serif; font-weight: 800; line-height: 1.1; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    h3 { font-size: 1rem; font-weight: 700; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1280px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+    .section { padding-block: clamp(3rem, 6vw, 5rem); }
+
+    /* ---- TOPBAR ---- */
+    .topbar { background: var(--brand-red); color: #fff; text-align: center; padding: .5rem 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .03em; }
+
+    /* ---- NAVBAR ---- */
+    .navbar { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .navbar__inner { display: flex; align-items: center; gap: 1.5rem; padding-block: .9rem; justify-content: space-between; }
+    .navbar__logo { display: flex; align-items: center; gap: .75rem; }
+    .navbar__logo-mark { width: 44px; height: 44px; background: var(--brand-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Nunito',sans-serif; font-weight: 900; color: #fff; font-size: 1.1rem; flex-shrink: 0; }
+    .navbar__logo-text { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.3rem; color: var(--brand-red); }
+    .navbar__logo-sub { font-size: .65rem; color: var(--text-muted); font-weight: 500; display: block; line-height: 1; }
+    .navbar__nav { display: flex; gap: .25rem; list-style: none; }
+    .navbar__nav a { padding: .45rem .9rem; border-radius: var(--radius-full); font-size: .85rem; font-weight: 600; color: var(--text-secondary); transition: all var(--t); }
+    .navbar__nav a:hover, .navbar__nav a.active { background: var(--brand-red-light); color: var(--brand-red); }
+    .navbar__actions { display: flex; align-items: center; gap: .75rem; }
+
+    /* ---- BUTTONS ---- */
+    .btn { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.4rem; border-radius: var(--radius-full); font-size: .88rem; font-weight: 700; border: none; cursor: pointer; font-family: 'Inter', sans-serif; transition: all var(--t); white-space: nowrap; }
+    .btn--primary { background: var(--brand-red); color: #fff; box-shadow: var(--shadow-red); }
+    .btn--primary:hover { background: var(--brand-red-dark); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(214,43,43,.3); }
+    .btn--teal { background: var(--brand-teal); color: #fff; }
+    .btn--teal:hover { background: #00796B; transform: translateY(-1px); }
+    .btn--outline { background: transparent; border: 2px solid var(--brand-red); color: var(--brand-red); }
+    .btn--outline:hover { background: var(--brand-red-light); }
+    .btn--ghost { background: var(--bg-warm); border: 1px solid var(--border); color: var(--text-secondary); }
+    .btn--ghost:hover { background: var(--bg-hover); }
+    .btn--sm { padding: .4rem .9rem; font-size: .78rem; }
+    .btn--lg { padding: .85rem 2rem; font-size: 1rem; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; }
+
+    /* ---- HERO / COLLECTION HEADER ---- */
+    .collection-hero { background: linear-gradient(135deg, #FFF0EC 0%, #FFF8F5 40%, #E8F5E9 100%); border-bottom: 1px solid var(--border); padding: 3rem 0 2rem; }
+    .collection-hero__breadcrumb { font-size: .8rem; color: var(--text-muted); margin-bottom: 1rem; display: flex; gap: .5rem; align-items: center; }
+    .collection-hero__breadcrumb span { color: var(--text-muted); }
+    .collection-hero__breadcrumb a { color: var(--brand-red); font-weight: 600; }
+    .collection-hero__inner { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+    .collection-hero__eyebrow { display: inline-flex; align-items: center; gap: .5rem; background: var(--brand-red-light); border: 1px solid var(--border-red); border-radius: var(--radius-full); padding: .3rem .9rem; font-size: .75rem; font-weight: 700; color: var(--brand-red); margin-bottom: .85rem; }
+    .collection-hero__title { color: var(--brand-red-dark); margin-bottom: 1rem; }
+    .collection-hero__desc { color: var(--text-secondary); max-width: 55ch; font-size: .95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .collection-hero__stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .collection-hero__stat-val { font-family: 'Nunito', sans-serif; font-size: 1.6rem; font-weight: 900; color: var(--brand-red); }
+    .collection-hero__stat-label { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+    .collection-hero__badges { display: flex; flex-direction: column; gap: .75rem; }
+    .trust-badge { display: flex; align-items: center; gap: .75rem; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: .75rem 1rem; box-shadow: var(--shadow-sm); min-width: 220px; }
+    .trust-badge__icon { font-size: 1.4rem; flex-shrink: 0; }
+    .trust-badge__title { font-size: .82rem; font-weight: 700; }
+    .trust-badge__sub { font-size: .72rem; color: var(--text-muted); }
+
+    /* ---- STATE MODAL ---- */
+    .state-modal-overlay { display: none; position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.5); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+    .state-modal-overlay.show { display: flex; }
+    .state-modal { background: #fff; border-radius: var(--radius-lg); padding: 2rem; width: 90%; max-width: 460px; box-shadow: var(--shadow-lg); }
+    .state-modal h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+    .state-modal p { font-size: .88rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .state-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-height: 260px; overflow-y: auto; margin-bottom: 1.25rem; }
+    .state-btn { padding: .5rem .25rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-warm); font-size: .78rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; text-align: center; transition: all var(--t); font-family: 'Inter', sans-serif; }
+    .state-btn:hover, .state-btn.selected { background: var(--brand-red); color: #fff; border-color: var(--brand-red); }
+
+    /* ---- CONSULTANT CARD ---- */
+    .consultant-bar { background: var(--brand-teal-lt); border: 1px solid rgba(0,137,123,.2); border-radius: var(--radius-md); padding: .85rem 1.25rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .consultant-bar__avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--brand-teal); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 1rem; flex-shrink: 0; }
+    .consultant-bar__name { font-size: .88rem; font-weight: 700; color: var(--brand-teal); }
+    .consultant-bar__zone { font-size: .75rem; color: var(--text-muted); }
+    .consultant-bar__actions { margin-left: auto; display: flex; gap: .5rem; }
+
+    /* ---- SUBCATEGORY FILTER ---- */
+    .sub-filter { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .sub-filter-tag { padding: .45rem 1rem; border-radius: var(--radius-full); font-size: .82rem; font-weight: 600; border: 1.5px solid var(--border); background: #fff; color: var(--text-secondary); cursor: pointer; transition: all var(--t); font-family: 'Inter', sans-serif; }
+    .sub-filter-tag:hover, .sub-filter-tag.active { background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
+
+    /* ---- PRODUCT GRID ---- */
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    @media(max-width:1024px) { .product-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(max-width:768px)  { .product-grid { grid-template-columns: repeat(2,1fr); } .navbar__nav { display: none; } }
+    @media(max-width:400px)  { .product-grid { grid-template-columns: 1fr; } }
+
+    /* ---- PRODUCT CARD ---- */
+    .pcard { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: transform var(--t), box-shadow var(--t), border-color var(--t); cursor: pointer; position: relative; }
+    .pcard:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(214,43,43,.25); }
+    .pcard__img-wrap { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--bg-warm); }
+    .pcard__img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .pcard:hover .pcard__img-wrap img { transform: scale(1.06); }
+    .pcard__badge { position: absolute; top: .6rem; left: .6rem; padding: .2rem .55rem; border-radius: var(--radius-full); font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+    .badge--sale   { background: var(--brand-red); color: #fff; }
+    .badge--new    { background: var(--brand-teal); color: #fff; }
+    .badge--bundle { background: var(--brand-amber); color: #fff; }
+    .badge--warranty { position: absolute; top: .6rem; right: .6rem; background: var(--brand-green-lt); border: 1px solid var(--brand-green); border-radius: var(--radius-full); padding: .2rem .5rem; font-size: .6rem; font-weight: 800; color: var(--brand-green); display: flex; align-items: center; gap: .25rem; }
+    .pcard__body { padding: 1rem 1rem .85rem; }
+    .pcard__cat { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--brand-red); margin-bottom: .3rem; }
+    .pcard__name { font-size: .9rem; font-weight: 800; color: var(--text-primary); margin-bottom: .35rem; line-height: 1.3; }
+    .pcard__meta { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .6rem; }
+    .pcard__capacity { background: var(--bg-warm); border: 1px solid var(--border); border-radius: var(--radius-full); font-size: .65rem; font-weight: 700; color: var(--text-secondary); padding: .15rem .5rem; }
+    .pcard__setsize { background: var(--bg-warm); border: 1px solid var(--border); border-radius: var(--radius-full); font-size: .65rem; font-weight: 700; color: var(--brand-amber); padding: .15rem .5rem; }
+
+    /* Stock indicator */
+    .stock-dot { display: flex; align-items: center; gap: .35rem; font-size: .7rem; font-weight: 600; margin-bottom: .6rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot--in  { background: var(--brand-green); box-shadow: 0 0 6px var(--brand-green); animation: pulse 2s infinite; }
+    .dot--low { background: var(--brand-amber); }
+    .dot--out { background: #E53935; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    /* Price */
+    .price-row { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .85rem; flex-wrap: wrap; }
+    .price-inr { font-size: 1.2rem; font-weight: 900; font-family: 'Nunito',sans-serif; color: var(--text-primary); }
+    .price-inr::before { content: '₹'; font-size: .85rem; }
+    .price-mrp { font-size: .85rem; text-decoration: line-through; color: var(--text-muted); }
+    .price-save { font-size: .75rem; font-weight: 700; color: var(--brand-green); }
+    .price-gst { font-size: .65rem; color: var(--text-muted); }
+
+    /* Variant selector */
+    .variant-selector { display: flex; gap: .4rem; margin-bottom: .85rem; flex-wrap: wrap; }
+    .variant-chip { padding: .2rem .55rem; border: 1.5px solid var(--border); border-radius: var(--radius-full); font-size: .68rem; font-weight: 700; cursor: pointer; background: #fff; color: var(--text-secondary); transition: all var(--t); font-family: 'Inter',sans-serif; }
+    .variant-chip:hover, .variant-chip.active { border-color: var(--brand-red); color: var(--brand-red); background: var(--brand-red-light); }
+
+    /* ---- SKELETON ---- */
+    .skeleton { background: linear-gradient(90deg, #F5EDE6 25%, #FAF0EA 50%, #F5EDE6 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-sm); }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ---- PROMO BANNER ---- */
+    .promo-banner { background: linear-gradient(90deg, var(--brand-red), #E53935); color: #fff; border-radius: var(--radius-lg); padding: 1.5rem 2rem; display: flex; align-items: center; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .promo-banner__icon { font-size: 2.5rem; flex-shrink: 0; }
+    .promo-banner__text h3 { font-size: 1.2rem; }
+    .promo-banner__text p { font-size: .9rem; opacity: .9; margin-top: .25rem; }
+    .promo-banner__action { margin-left: auto; }
+
+    /* ---- CART SIDEBAR ---- */
+    .overlay { display: none; position: fixed; inset: 0; z-index: 199; background: rgba(0,0,0,.4); backdrop-filter: blur(4px); }
+    .overlay--show { display: block; }
+    .cart-sidebar { position: fixed; top: 0; right: 0; bottom: 0; width: 420px; background: #fff; border-left: 1px solid var(--border); z-index: 200; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .4s cubic-bezier(.4,0,.2,1); box-shadow: var(--shadow-lg); }
+    .cart-sidebar--open { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .cart-body { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: .85rem; }
+    .cart-foot { padding: 1.25rem 1.5rem; border-top: 1px solid var(--border); }
+    .cart-item { display: grid; grid-template-columns: 64px 1fr auto; gap: .85rem; align-items: center; background: var(--bg-warm); border-radius: var(--radius-md); padding: .75rem; }
+    .cart-item img { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; background: var(--bg-hover); }
+    .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border); background: #fff; cursor: pointer; font-size: .9rem; display: flex; align-items: center; justify-content: center; font-family: 'Inter',sans-serif; color: var(--text-primary); transition: all var(--t); }
+    .qty-btn:hover { background: var(--brand-red-light); border-color: var(--brand-red); }
+
+    /* ---- WHATSAPP FAB ---- */
+    .whatsapp-fab { position: fixed; bottom: 2rem; right: 2rem; z-index: 300; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,.4); cursor: pointer; font-size: 1.5rem; border: none; transition: transform var(--t); }
+    .whatsapp-fab:hover { transform: scale(1.12); }
+
+    /* ---- TOAST ---- */
+    .toast-container { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 500; display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+    .toast { background: var(--text-primary); color: #fff; border-radius: var(--radius-full); padding: .7rem 1.4rem; font-size: .85rem; font-weight: 600; display: flex; align-items: center; gap: .6rem; box-shadow: var(--shadow-lg); animation: toast-in .3s ease; white-space: nowrap; }
+    @keyframes toast-in { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+    /* ---- SECTION HEADER ---- */
+    .section-header { margin-bottom: 2rem; }
+    .section-eyebrow { display: inline-block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--brand-red); margin-bottom: .5rem; }
+    .section-title { font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--text-primary); }
+    .section-sub { font-size: .95rem; color: var(--text-secondary); margin-top: .5rem; max-width: 60ch; }
+
+    /* ---- RECIPE STRIP ---- */
+    .recipe-strip { background: var(--brand-warm); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem 2rem; display: flex; gap: 1.5rem; align-items: center; margin-top: 3rem; flex-wrap: wrap; }
+    .recipe-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; min-width: 160px; flex: 1; box-shadow: var(--shadow-sm); transition: transform var(--t); cursor: pointer; }
+    .recipe-card:hover { transform: translateY(-3px); }
+    .recipe-card__icon { font-size: 2rem; margin-bottom: .5rem; }
+    .recipe-card__title { font-size: .85rem; font-weight: 700; }
+    .recipe-card__link { font-size: .72rem; color: var(--brand-red); font-weight: 600; margin-top: .25rem; }
+
+    /* ---- FOOTER ---- */
+    .footer { background: var(--text-primary); color: rgba(255,255,255,.85); padding: 3.5rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+    @media(max-width:768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    .footer-logo { font-family: 'Nunito',sans-serif; font-size: 1.4rem; font-weight: 900; color: #fff; margin-bottom: .75rem; }
+    .footer-desc { font-size: .85rem; line-height: 1.7; color: rgba(255,255,255,.6); }
+    .footer-col h4 { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.5); margin-bottom: 1rem; font-family: 'Inter',sans-serif; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-links a { font-size: .85rem; color: rgba(255,255,255,.65); transition: color var(--t); }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: space-between; font-size: .78rem; color: rgba(255,255,255,.4); flex-wrap: gap; gap: 1rem; }
+    .footer-powered { display: flex; align-items: center; gap: .5rem; font-size: .72rem; color: rgba(255,255,255,.3); }
+    .footer-powered strong { color: rgba(255,255,255,.5); }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">🎉 Buy Tupperware Products worth ₹3,000 & get FREE shipping | Lifetime Warranty on all products</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation">
+  <div class="container navbar__inner">
+    <div class="navbar__logo">
+      <div class="navbar__logo-mark">T</div>
+      <div>
+        <div class="navbar__logo-text">Tupperware</div>
+        <span class="navbar__logo-sub">India Pvt Ltd</span>
+      </div>
+    </div>
+    <ul class="navbar__nav">
+      <li><a href="#">Our Story</a></li>
+      <li><a href="#">Best Sellers</a></li>
+      <li><a href="#" class="active">Products</a></li>
+      <li><a href="#">Offers</a></li>
+      <li><a href="#">Recipes</a></li>
+      <li><a href="#">Join Us</a></li>
+    </ul>
+    <div class="navbar__actions">
+      <button class="btn btn--ghost btn--sm" onclick="document.querySelector('.state-modal-overlay').classList.add('show')">📍 Select State</button>
+      <button class="btn btn--ghost btn--sm">🔍</button>
+      <button class="btn btn--primary btn--sm" onclick="toggleCart()">
+        🛒 Cart <span id="cart-count-badge" style="display:none;background:rgba(255,255,255,.25);border-radius:999px;padding:.1rem .4rem;font-size:.72rem">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- COLLECTION HERO -->
+<div class="collection-hero">
+  <div class="container">
+    <div class="collection-hero__breadcrumb">
+      <a href="#">Home</a><span>›</span><a href="#">Food Conservation</a><span>›</span><strong>Dry Storage</strong>
+    </div>
+    <div class="collection-hero__inner">
+      <div>
+        <div class="collection-hero__eyebrow">🫙 30+ Products</div>
+        <h1 class="collection-hero__title">Dry Storage Sets</h1>
+        <p class="collection-hero__desc">
+          Organize your kitchen with Tupperware India's airtight dry storage containers — high-grade, BPA-free plastic designed to keep cereals, pulses, snacks and spices fresh for longer. Stock levels updated in real-time across all India regions.
+        </p>
+        <div class="collection-hero__stats">
+          <div><div class="collection-hero__stat-val">30+</div><div class="collection-hero__stat-label">Products</div></div>
+          <div><div class="collection-hero__stat-val">12</div><div class="collection-hero__stat-label">Set Sizes</div></div>
+          <div><div class="collection-hero__stat-val">100yr</div><div class="collection-hero__stat-label">Warranty</div></div>
+          <div><div class="collection-hero__stat-val">500+</div><div class="collection-hero__stat-label">Consultants</div></div>
+        </div>
+      </div>
+      <div class="collection-hero__badges">
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🛡️</div>
+          <div><div class="trust-badge__title">Lifetime Warranty</div><div class="trust-badge__sub">All Tupperware products</div></div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🌿</div>
+          <div><div class="trust-badge__title">BPA-Free & Food-Safe</div><div class="trust-badge__sub">High-grade non-toxic plastic</div></div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">⚡</div>
+          <div><div class="trust-badge__title">Real-Time Stock</div><div class="trust-badge__sub">Powered by Cloud Spanner</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+  <div class="container">
+
+    <!-- CONSULTANT BAR -->
+    <div class="consultant-bar" id="consultant-bar">
+      <div class="consultant-bar__avatar" id="consultant-avatar">P</div>
+      <div>
+        <div class="consultant-bar__name" id="consultant-name">Priya Sharma — Your Consultant</div>
+        <div class="consultant-bar__zone" id="consultant-zone">📍 Karnataka · Serving Bengaluru region</div>
+      </div>
+      <div class="consultant-bar__actions">
+        <a id="whatsapp-consultant" href="https://wa.me/919818090371" target="_blank" class="btn btn--teal btn--sm">💬 WhatsApp</a>
+        <button class="btn btn--ghost btn--sm" onclick="document.querySelector('.state-modal-overlay').classList.add('show')">Change</button>
+      </div>
+    </div>
+
+    <!-- PROMO BANNER -->
+    <div class="promo-banner">
+      <div class="promo-banner__icon">🎯</div>
+      <div class="promo-banner__text">
+        <h3>Buy 4 Get 6 Free — MM ROUND #1 Set of 10</h3>
+        <p>Limited time offer · Stock running low in Karnataka, Maharashtra & Delhi NCR</p>
+      </div>
+      <div class="promo-banner__action">
+        <button class="btn" style="background:#fff;color:var(--brand-red);font-weight:800" onclick="addToCart('p001')">Grab Deal ›</button>
+      </div>
+    </div>
+
+    <!-- SUBCATEGORY FILTERS -->
+    <div class="section-header">
+      <div class="section-eyebrow">✦ Food Conservation</div>
+      <h2 class="section-title">Dry Storage Collection</h2>
+      <p class="section-sub">Inventory synced in real-time via Cloud Spanner across all India regions.</p>
+    </div>
+
+    <div class="sub-filter">
+      <button class="sub-filter-tag active" onclick="filterCat('All',this)">All Dry Storage</button>
+      <button class="sub-filter-tag" onclick="filterCat('MM Oval',this)">MM Oval Series</button>
+      <button class="sub-filter-tag" onclick="filterCat('Super Storer',this)">Super Storer</button>
+      <button class="sub-filter-tag" onclick="filterCat('Smart Saver',this)">Smart Saver</button>
+      <button class="sub-filter-tag" onclick="filterCat('Ultra Clear',this)">Ultra Clear</button>
+      <button class="sub-filter-tag" onclick="filterCat('Canister',this)">Canisters & Jars</button>
+      <button class="sub-filter-tag" onclick="filterCat('Rectangular',this)">Rectangular</button>
+    </div>
+
+    <!-- SKELETON -->
+    <div id="skeleton-grid" class="product-grid">
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:.8rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:.8rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:.8rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+      <div><div class="skeleton" style="aspect-ratio:1;border-radius:var(--radius-lg);margin-bottom:1rem"></div><div class="skeleton" style="height:.8rem;width:40%;margin-bottom:.5rem"></div><div class="skeleton" style="height:1rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:2.5rem;border-radius:var(--radius-full)"></div></div>
+    </div>
+
+    <!-- ACTUAL GRID -->
+    <div id="product-grid" class="product-grid" style="display:none"></div>
+
+    <!-- RECIPE STRIP -->
+    <div class="recipe-strip">
+      <div style="flex-shrink:0">
+        <div class="section-eyebrow">🍳 From Our Kitchen</div>
+        <h3 style="font-size:1.1rem">Use your containers to prep & store</h3>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-top:.3rem">Linked to products via RetailOS catalog-service</p>
+      </div>
+      <div class="recipe-card"><div class="recipe-card__icon">🌾</div><div class="recipe-card__title">Atta Storage Guide</div><div class="recipe-card__link">Best containers →</div></div>
+      <div class="recipe-card"><div class="recipe-card__icon">🫘</div><div class="recipe-card__title">Organise Your Dal Collection</div><div class="recipe-card__link">Shop the look →</div></div>
+      <div class="recipe-card"><div class="recipe-card__icon">🌶️</div><div class="recipe-card__title">Spice Storage System</div><div class="recipe-card__link">Modular set →</div></div>
+      <div class="recipe-card"><div class="recipe-card__icon">🍪</div><div class="recipe-card__title">Biscuit & Snack Freshness</div><div class="recipe-card__link">Clear range →</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Tupperware India</div>
+        <p class="footer-desc">Making kitchens smarter since 1973. Airtight, BPA-free, lifetime warranty on every product.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+          <span style="padding:.2rem .6rem;background:rgba(214,43,43,.2);border-radius:999px;font-size:.7rem;font-weight:700;color:#FF8A80;">RetailOS</span>
+          <span style="padding:.2rem .6rem;background:rgba(255,255,255,.08);border-radius:999px;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.5)">GKE</span>
+          <span style="padding:.2rem .6rem;background:rgba(255,255,255,.08);border-radius:999px;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.5)">Spanner</span>
+          <span style="padding:.2rem .6rem;background:rgba(255,255,255,.08);border-radius:999px;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.5)">Apigee</span>
+          <span style="padding:.2rem .6rem;background:rgba(255,255,255,.08);border-radius:999px;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.5)">BigQuery</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul class="footer-links">
+          <li><a href="#">Dry Storage</a></li><li><a href="#">Fridge Storage</a></li><li><a href="#">Freezer Storage</a></li><li><a href="#">Lunch Boxes</a></li><li><a href="#">Cookware</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Find a Consultant</a></li><li><a href="#">Warranty Claim</a></li><li><a href="#">Return & Refund</a></li><li><a href="#">FAQs</a></li><li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">Our Story</a></li><li><a href="#">Become a Consultant</a></li><li><a href="#">CSR</a></li><li><a href="#">Locate Stores</a></li><li><a href="#">Consumer Brochure</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tupperware India Pvt Ltd. All rights reserved.</span>
+      <div class="footer-powered">Powered by <strong>RetailOS</strong> — GKE · Apigee · Cloud Spanner · BigQuery</div>
+    </div>
+  </div>
+</footer>
+
+<!-- STATE MODAL -->
+<div class="state-modal-overlay" id="state-modal">
+  <div class="state-modal">
+    <h3>📍 Select Your State</h3>
+    <p>We'll assign you a local Tupperware consultant and show real-time stock availability in your region.</p>
+    <div class="state-grid" id="state-grid"></div>
+    <button class="btn btn--primary" style="width:100%;justify-content:center" onclick="confirmState()">Confirm State →</button>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-head">
+    <h3 style="font-size:1rem">🛒 Your Cart <span id="cart-count-label" style="color:var(--text-muted);font-weight:500;font-size:.85rem"></span></h3>
+    <button onclick="toggleCart()" style="background:var(--bg-warm);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.35rem .7rem;cursor:pointer;font-size:.9rem">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-foot" id="cart-foot" style="display:none">
+    <div style="background:var(--brand-teal-lt);border:1px solid rgba(0,137,123,.2);border-radius:var(--radius-sm);padding:.65rem;font-size:.78rem;color:var(--brand-teal);margin-bottom:1rem;display:flex;gap:.5rem">
+      <span>⚡</span><span>Stock reserved via Apigee + Cloud Spanner for your state</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.88rem;color:var(--text-secondary)"><span>Subtotal</span><span id="cart-sub">₹0</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.82rem;color:var(--text-muted)"><span>GST (12%)</span><span id="cart-gst">₹0</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.82rem;color:var(--brand-green);font-weight:700"><span>Shipping</span><span id="cart-ship">FREE</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:1.25rem;font-size:1.05rem;font-weight:800;font-family:'Nunito',sans-serif"><span>Total</span><span id="cart-total">₹0</span></div>
+    <button class="btn btn--primary btn--lg" style="width:100%;justify-content:center" onclick="checkout()">Place Order →</button>
+    <div style="text-align:center;margin-top:.75rem;font-size:.72rem;color:var(--text-muted)">Your order will be attributed to your consultant · Lifetime Warranty applies</div>
+  </div>
+</aside>
+
+<!-- WHATSAPP FAB -->
+<button class="whatsapp-fab" onclick="window.open('https://wa.me/919818090371?text=Hey there, I want to order Tupperware!','_blank')" aria-label="Contact via WhatsApp">💬</button>
+
+<!-- TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// =====================================================
+// PRODUCT DATA (sourced from shoptupperware.in /collections/dry-storage)
+// =====================================================
+const PRODUCTS = [
+  { id:'p001', name:'MM ROUND #1 200ML (Set of 10)', cat:'MM Round', capacity:'200ml', setSize:10, stock:'in', count:48, price:599, mrp:999, img:'https://www.shoptupperware.in/cdn/shop/files/MMRound_1SF10_600x.jpg?v=1763188104', badge:'sale', deal:'Buy 4 Get 6' },
+  { id:'p002', name:'MM Oval Pantry Starter (Set of 12)', cat:'MM Oval', capacity:'Mixed', setSize:12, stock:'in', count:22, price:1499, mrp:2999, img:'https://www.shoptupperware.in/cdn/shop/files/KT_11179002_11178203_xxxx_MMOval_2SF4_MMOval_3SF4_MMOval_4SF4_600x.jpg?v=1775283801', badge:'sale', deal:null },
+  { id:'p003', name:'MM Oval #4 (2.3L) — Set of 12', cat:'MM Oval', capacity:'2.3L', setSize:12, stock:'in', count:15, price:1899, mrp:3499, img:'https://www.shoptupperware.in/cdn/shop/files/MM_Oval_4_2.3L_Set_of_12_600x.png?v=1775286508', badge:'sale', deal:null },
+  { id:'p004', name:'Dry Storage Kit — MM Oval #2 & #3 (Set of 12)', cat:'MM Oval', capacity:'Mixed', setSize:12, stock:'low', count:4, price:1699, mrp:2799, img:'https://www.shoptupperware.in/cdn/shop/files/MMOvalSet11179002_11184251_ecbb7389-7a0d-46fe-9430-f55bf8348418_600x.jpg?v=1775269435', badge:'bundle', deal:null },
+  { id:'p005', name:'MM OVAL #2 (1.1L) — Set of 8', cat:'MM Oval', capacity:'1.1L', setSize:8, stock:'in', count:35, price:899, mrp:1499, img:'https://www.shoptupperware.in/cdn/shop/files/WhatsAppImage2025-11-21at1.17.52PM_600x.jpg?v=1775276178', badge:'sale', deal:null },
+  { id:'p006', name:'MM OVAL #3 (1.7L) — Set of 4', cat:'MM Oval', capacity:'1.7L', setSize:4, stock:'in', count:60, price:699, mrp:1199, img:'https://www.shoptupperware.in/cdn/shop/files/11178203_600x.png?v=1775285240', badge:null, deal:null },
+  { id:'p007', name:'SUPER STORER SMALL 2.4L — Set of 4', cat:'Super Storer', capacity:'2.4L', setSize:4, stock:'in', count:40, price:799, mrp:1399, img:'https://www.shoptupperware.in/cdn/shop/files/11177719_11173403_11177835_600x.jpg?v=1775285913', badge:null, deal:null },
+  { id:'p008', name:'MM Rectangular #1 — Set of 4 (2L)', cat:'Rectangular', capacity:'2L', setSize:4, stock:'in', count:28, price:999, mrp:1799, img:'https://www.shoptupperware.in/cdn/shop/files/11183724_4_600x.jpg?v=1775279270', badge:null, deal:null },
+  { id:'p009', name:'SUPER STORER MEDIUM 3L — Set of 4', cat:'Super Storer', capacity:'3L', setSize:4, stock:'low', count:6, price:1099, mrp:1899, img:'https://www.shoptupperware.in/cdn/shop/files/ChatGPTImageNov21_2025_10_51_33AM_2eefc65c-acf7-407c-acad-b8e7d2de4a83_600x.png?v=1775275205', badge:null, deal:null },
+  { id:'p010', name:'MM Rect #2 — Set of 4 (4.3L)', cat:'Rectangular', capacity:'4.3L', setSize:4, stock:'in', count:20, price:1199, mrp:2199, img:'https://www.shoptupperware.in/cdn/shop/files/11183723_MM_RECT_2_SF4_Buy_2_get_2_2fb52b3d-6d82-48c9-882f-675ccbe8f6de_600x.jpg?v=1775249526', badge:'sale', deal:'Buy 2 Get 2' },
+  { id:'p011', name:'WITHIN REACH CANISTER (800ml) — Set of 4', cat:'Canister', capacity:'800ml', setSize:4, stock:'in', count:55, price:749, mrp:1299, img:'https://www.shoptupperware.in/cdn/shop/files/WRC_600x.jpg?v=1775289647', badge:null, deal:null },
+  { id:'p012', name:'SUPER STORER LARGE 5L — Set of 4', cat:'Super Storer', capacity:'5L', setSize:4, stock:'in', count:18, price:1499, mrp:2599, img:'https://www.shoptupperware.in/cdn/shop/files/Large_600x.jpg?v=1775286699', badge:null, deal:null },
+  { id:'p013', name:'Smart Saver #4 — 7 pcs', cat:'Smart Saver', capacity:'Mixed', setSize:7, stock:'in', count:30, price:999, mrp:1699, img:'https://www.shoptupperware.in/cdn/shop/files/SmartSaver_4980650002854_600x.jpg?v=1750939039', badge:'bundle', deal:'Buy 3 Get 4' },
+  { id:'p014', name:'Smart Saver #3 — 7pc (1.7L)', cat:'Smart Saver', capacity:'1.7L', setSize:7, stock:'in', count:25, price:899, mrp:1599, img:'https://www.shoptupperware.in/cdn/shop/files/980650003022_80cf1e08-a747-4ef4-b85e-6ed91c7f71c6_600x.jpg?v=1775288209', badge:'bundle', deal:null },
+  { id:'p015', name:'UMAMI COLLECTION 500ml — Set of 8', cat:'MM Oval', capacity:'500ml', setSize:8, stock:'in', count:33, price:1199, mrp:1999, img:'https://www.shoptupperware.in/cdn/shop/files/UMAMI_500ml_600x.jpg?v=1775350968', badge:'new', deal:null },
+  { id:'p016', name:'ULTRA CLEAR OVAL 2.2L — Set of 4', cat:'Ultra Clear', capacity:'2.2L', setSize:4, stock:'in', count:42, price:899, mrp:1599, img:'https://www.shoptupperware.in/cdn/shop/files/Storage_containers_with_snacks_and_cookies_600x.png?v=1775273713', badge:null, deal:null },
+  { id:'p017', name:'ULTRACLEAR 500ml — Set of 4', cat:'Ultra Clear', capacity:'500ml', setSize:4, stock:'low', count:3, price:649, mrp:1099, img:'https://www.shoptupperware.in/cdn/shop/files/download_6_600x.jpg?v=1775294485', badge:null, deal:null },
+  { id:'p018', name:'Giant Canister 9L', cat:'Canister', capacity:'9L', setSize:1, stock:'in', count:12, price:1799, mrp:2999, img:'https://www.shoptupperware.in/cdn/shop/files/GiantCanister11181267_600x.jpg?v=1775289233', badge:null, deal:null },
+  { id:'p019', name:'Universal Jar 1.5L (1pc)', cat:'Canister', capacity:'1.5L', setSize:1, stock:'in', count:80, price:349, mrp:599, img:'https://www.shoptupperware.in/cdn/shop/files/tupperware_emea_mkg_2004_0031_600x.jpg?v=1775292840', badge:null, deal:null },
+  { id:'p020', name:'MODULAR SPICE SHAKER — Set of 4', cat:'Canister', capacity:'Mixed', setSize:4, stock:'out', count:0, price:599, mrp:999, img:'https://www.shoptupperware.in/cdn/shop/files/11163647_2_600x.jpg?v=1775236595', badge:null, deal:null },
+];
+
+const BADGE_TEXT  = { sale:'SALE', new:'NEW', bundle:'BUNDLE DEAL', null:'' };
+const STOCK_COLOR = { in:'var(--brand-green)', low:'var(--brand-amber)', out:'#E53935' };
+const STOCK_TEXT  = { in:'In Stock', low:'Low Stock', out:'Out of Stock' };
+const DOT_CLASS   = { in:'dot--in', low:'dot--low', out:'dot--out' };
+
+let cart = [];
+let activeVariant = {}; // productId → selected variant (setSize string)
+let selectedState = 'Karnataka';
+
+// =====================================================
+// RENDER PRODUCTS
+// =====================================================
+function renderProducts(list) {
+  const grid = document.getElementById('product-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted)">No products found in this category.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const discPct = Math.round((1 - p.price / p.mrp) * 100);
+    const variants = variantsFor(p);
+    const activeV  = activeVariant[p.id] || variants[0];
+    return `
+    <article class="pcard" aria-label="${p.name}">
+      <div class="pcard__img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/600x600/FFF0EC/D62B2B?text=Tupperware'" />
+        ${p.badge ? `<span class="pcard__badge badge--${p.badge}">${p.deal || BADGE_TEXT[p.badge]}</span>` : ''}
+        <span class="badge--warranty">🛡️ Lifetime Warranty</span>
+      </div>
+      <div class="pcard__body">
+        <div class="pcard__cat">Food Conservation · Dry Storage</div>
+        <h3 class="pcard__name">${p.name}</h3>
+        <div class="pcard__meta">
+          <span class="pcard__capacity">${p.capacity}</span>
+          <span class="pcard__setsize">${p.setSize > 1 ? 'Set of ' + p.setSize : '1 pc'}</span>
+        </div>
+        <div class="stock-dot">
+          <div class="dot ${DOT_CLASS[p.stock]}" style="${p.stock==='in'?'background:var(--brand-green)':p.stock==='low'?'background:var(--brand-amber)':'background:#E53935'}"></div>
+          <span style="color:var(--text-muted)">${p.stock==='out'?'Out of Stock':p.stock==='low'?'Only '+p.count+' left in '+selectedState:p.count+' in stock · '+selectedState}</span>
+        </div>
+        <div class="variant-selector">
+          ${variants.map(v => `<button class="variant-chip${v===activeV?' active':''}" onclick="selectVariant('${p.id}','${v}',this)">${v}</button>`).join('')}
+        </div>
+        <div class="price-row">
+          <span class="price-inr">${p.price.toLocaleString('en-IN')}</span>
+          <span class="price-mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+          <span class="price-save">${discPct}% off</span>
+        </div>
+        <div class="price-gst" style="margin-bottom:.75rem;font-size:.68rem;color:var(--text-muted)">Inclusive of all taxes (12% GST)</div>
+        <button id="add-${p.id}" class="btn btn--primary" style="width:100%;justify-content:center" ${p.stock==='out'?'disabled':''} onclick="addToCart('${p.id}')">
+          ${p.stock==='out' ? 'Out of Stock' : '+ Add to Cart'}
+        </button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function variantsFor(p) {
+  if (p.setSize === 1)  return ['1pc'];
+  return [`Set of ${p.setSize}`, '1pc'];
+}
+
+function selectVariant(productId, variant, btn) {
+  activeVariant[productId] = variant;
+  btn.closest('.variant-selector').querySelectorAll('.variant-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.sub-filter-tag').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.cat.includes(cat));
+  renderProducts(filtered);
+}
+
+// =====================================================
+// CART
+// =====================================================
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p || p.stock === 'out') return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCartUI();
+  showCart();
+  toast(`${p.name.substr(0,35)}... added to cart 🛒`);
+}
+
+function removeFromCart(id) { cart = cart.filter(x => x.id !== id); updateCartUI(); }
+function updateQty(id, d) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) return removeFromCart(id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const totalQty = cart.reduce((s,i) => s + i.qty, 0);
+  const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const gst      = Math.round(subtotal * 0.12);
+  const ship     = subtotal >= 3000 ? 0 : 99;
+  const total    = subtotal + ship;
+
+  const badge = document.getElementById('cart-count-badge');
+  if (totalQty > 0) { badge.style.display='inline-block'; badge.textContent=totalQty; }
+  else badge.style.display = 'none';
+
+  document.getElementById('cart-count-label').textContent = totalQty > 0 ? `(${totalQty} items)` : '';
+
+  const body = document.getElementById('cart-body');
+  if (cart.length === 0) {
+    body.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--text-muted)"><div style="font-size:3rem;margin-bottom:1rem">🫙</div><div style="font-weight:700;margin-bottom:.5rem">Your cart is empty</div><div style="font-size:.82rem">Browse our dry storage collection!</div></div>`;
+    document.getElementById('cart-foot').style.display = 'none';
+  } else {
+    body.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <img src="${i.img}" alt="${i.name}" onerror="this.src='https://via.placeholder.com/64x64/FFF0EC/D62B2B?text=T'" />
+      <div>
+        <div style="font-size:.78rem;font-weight:700;line-height:1.3;margin-bottom:.2rem">${i.name.substr(0,45)}</div>
+        <div style="font-size:.68rem;color:var(--text-muted);margin-bottom:.3rem">${i.capacity} · ${i.setSize > 1 ? 'Set of '+i.setSize : '1pc'}</div>
+        <div style="font-size:.9rem;font-weight:800;color:var(--brand-red)">₹${(i.price*i.qty).toLocaleString('en-IN')}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.4rem">
+        <div style="display:flex;align-items:center;gap:.35rem">
+          <button class="qty-btn" onclick="updateQty('${i.id}',-1)">−</button>
+          <span style="font-size:.85rem;font-weight:700;min-width:1.2rem;text-align:center">${i.qty}</span>
+          <button class="qty-btn" onclick="updateQty('${i.id}',1)">+</button>
+        </div>
+        <button onclick="removeFromCart('${i.id}')" style="font-size:.7rem;color:var(--brand-red);background:none;border:none;cursor:pointer">Remove</button>
+      </div>
+    </div>`).join('');
+
+    document.getElementById('cart-sub').textContent   = '₹' + subtotal.toLocaleString('en-IN');
+    document.getElementById('cart-gst').textContent   = '₹' + gst.toLocaleString('en-IN');
+    document.getElementById('cart-ship').textContent  = ship === 0 ? 'FREE' : '₹' + ship;
+    document.getElementById('cart-total').textContent = '₹' + total.toLocaleString('en-IN');
+    document.getElementById('cart-foot').style.display = 'block';
+  }
+}
+
+function showCart() {
+  document.getElementById('cart-sidebar').classList.add('cart-sidebar--open');
+  document.getElementById('overlay').classList.add('overlay--show');
+}
+function toggleCart() {
+  document.getElementById('cart-sidebar').classList.toggle('cart-sidebar--open');
+  document.getElementById('overlay').classList.toggle('overlay--show');
+}
+function checkout() { cart=[]; updateCartUI(); toggleCart(); toast('Order placed! Your consultant will confirm shortly 🎉'); }
+
+// =====================================================
+// STATE MODAL
+// =====================================================
+const STATES = ['Andhra Pradesh','Assam','Bihar','Delhi NCR','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Odisha','Punjab','Rajasthan','Tamil Nadu','Telangana','Uttar Pradesh','Uttarakhand','West Bengal'];
+const CONSULTANTS = {
+  'Karnataka':    { name:'Priya Sharma',   zone:'Bengaluru region', init:'P' },
+  'Maharashtra':  { name:'Anita Desai',    zone:'Mumbai & Pune',    init:'A' },
+  'Delhi NCR':    { name:'Rekha Verma',    zone:'Delhi NCR',        init:'R' },
+  'Tamil Nadu':   { name:'Kavitha Nair',   zone:'Chennai region',   init:'K' },
+  'Gujarat':      { name:'Mina Patel',     zone:'Ahmedabad region', init:'M' },
+};
+const DEFAULT_CONSULTANT = { name:'Sunita Rao', zone:'Your region', init:'S' };
+
+const stateGrid = document.getElementById('state-grid');
+STATES.forEach(s => {
+  const btn = document.createElement('button');
+  btn.className = 'state-btn';
+  btn.textContent = s;
+  btn.dataset.state = s;
+  btn.onclick = () => { stateGrid.querySelectorAll('.state-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); selectedState = s; };
+  stateGrid.appendChild(btn);
+});
+
+function confirmState() {
+  const c = CONSULTANTS[selectedState] || DEFAULT_CONSULTANT;
+  document.getElementById('consultant-avatar').textContent  = c.init;
+  document.getElementById('consultant-name').textContent   = `${c.name} — Your Consultant`;
+  document.getElementById('consultant-zone').textContent   = `📍 ${selectedState} · ${c.zone}`;
+  document.querySelector('.state-modal-overlay').classList.remove('show');
+  toast(`Consultant assigned for ${selectedState}: ${c.name} 🎉`);
+  renderProducts(PRODUCTS); // re-render with updated state stock text
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+function toast(msg) {
+  const c = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span>${msg}</span>`;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// =====================================================
+// INIT
+// =====================================================
+setTimeout(() => {
+  document.getElementById('skeleton-grid').style.display = 'none';
+  document.getElementById('product-grid').style.display  = 'grid';
+  renderProducts(PRODUCTS);
+}, 1000);
+
+updateCartUI();
+</script>
+</body>
+</html>
